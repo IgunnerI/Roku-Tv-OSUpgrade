@@ -102,6 +102,8 @@ try {
 
   // Scales to a 720p screen without overflow.
   await page.setViewportSize({ width: 1280, height: 720 });
+  // The resize handler runs after setViewportSize returns; wait for the rescale.
+  await page.waitForFunction(() => Math.round(document.getElementById("stage").getBoundingClientRect().width) === 1280);
   const box = await page.locator("#grid .tile").last().boundingBox();
   assert.ok(box.x + box.width <= 1280 && box.y + box.height <= 720, "fits 720p");
 
